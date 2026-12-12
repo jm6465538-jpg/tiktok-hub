@@ -93,9 +93,11 @@ searchForm.addEventListener("submit", (event) => {
     renderPosts(posts);
     return;
   }
-  renderPosts(posts.filter((post) =>
-    `${post.creator} ${post.name} ${post.caption}`.toLowerCase().includes(term)
-  ));
+  window.open(
+    `https://www.tiktok.com/search?q=${encodeURIComponent(searchInput.value.trim())}`,
+    "_blank",
+    "noopener,noreferrer"
+  );
 });
 
 document.querySelectorAll(".nav-item").forEach((item) => {
@@ -107,25 +109,14 @@ document.querySelectorAll(".nav-item").forEach((item) => {
 });
 
 document.getElementById("loginButton").addEventListener("click", async () => {
-  try {
-    const response = await fetch("/api/tiktok/status");
-    if (!response.ok) throw new Error("Login server unavailable");
-    const status = await response.json();
-    if (status.loggedIn) {
-      linkResult.innerHTML = `<a class="profile-link" href="/api/tiktok/logout">Log out of TikTok</a>`;
-      openLinkDialog();
-      return;
-    }
-  } catch {}
-
-  openLinkDialog();
-  linkResult.innerHTML = `
-    <p>Official TikTok Login needs a server deployment. GitHub Pages hosts the static app only.</p>
-    <p>GitHub repository: <a class="profile-link" href="https://github.com/jm6465538-jpg/tiktok-hub" target="_blank" rel="noopener noreferrer">Open source code ↗</a></p>
-  `;
+  window.open("https://www.tiktok.com/login", "_blank", "noopener,noreferrer");
 });
-document.getElementById("uploadButton").addEventListener("click", () => openLinkDialog());
-document.getElementById("profileButton").addEventListener("click", () => openLinkDialog());
+document.getElementById("uploadButton").addEventListener("click", () => {
+  window.open("https://www.tiktok.com/upload", "_blank", "noopener,noreferrer");
+});
+document.getElementById("profileButton").addEventListener("click", () => {
+  window.open("https://www.tiktok.com/profile", "_blank", "noopener,noreferrer");
+});
 document.getElementById("closeDialog").addEventListener("click", () => dialog.close());
 
 linkForm.addEventListener("submit", (event) => {
