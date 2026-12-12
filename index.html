@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TikTok Hub</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="TikTok Hub home">
+        <span class="brand-mark" aria-hidden="true">♪</span>
+        <span>TikTok<span class="brand-thin">Hub</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <button class="nav-item active" data-view="for-you">
+          <span aria-hidden="true">⌂</span> For You
+        </button>
+        <button class="nav-item" data-view="following">
+          <span aria-hidden="true">♧</span> Following
+        </button>
+        <button class="nav-item" data-view="explore">
+          <span aria-hidden="true">⌕</span> Explore
+        </button>
+        <button class="nav-item" data-view="friends">
+          <span aria-hidden="true">♙</span> Friends
+        </button>
+      </nav>
+      <p class="side-note">Add friends and build your own feed.</p>
+      <button class="login-button" id="loginButton">Log in with TikTok</button>
+      <small>View TikTok content through official links and embeds.</small>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <form class="search" id="searchForm">
+          <label class="sr-only" for="searchInput">Search TikTok</label>
+          <input id="searchInput" type="search" placeholder="Search" autocomplete="off" />
+          <button type="submit" aria-label="Search">⌕</button>
+        </form>
+        <div class="actions">
+          <button class="icon-button" id="uploadButton" title="Open TikTok Studio">＋ <span>Upload</span></button>
+          <button class="avatar" id="profileButton" title="Profile" aria-label="Profile">T</button>
+        </div>
+      </header>
+
+      <section class="feed" id="feed" aria-live="polite"></section>
+    </main>
+
+    <dialog id="linkDialog">
+      <button class="dialog-close" id="closeDialog" aria-label="Close">×</button>
+      <h2>Open a TikTok link</h2>
+      <p>Paste a TikTok video or profile URL.</p>
+      <form id="linkForm">
+        <input id="linkInput" type="url" placeholder="https://www.tiktok.com/@username/video/123" required />
+        <button type="submit">Open</button>
+      </form>
+      <div id="linkResult"></div>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
