@@ -109,6 +109,7 @@ document.querySelectorAll(".nav-item").forEach((item) => {
 document.getElementById("loginButton").addEventListener("click", async () => {
   try {
     const response = await fetch("/api/tiktok/status");
+    if (!response.ok) throw new Error("Login server unavailable");
     const status = await response.json();
     if (status.loggedIn) {
       linkResult.innerHTML = `<a class="profile-link" href="/api/tiktok/logout">Log out of TikTok</a>`;
@@ -117,7 +118,11 @@ document.getElementById("loginButton").addEventListener("click", async () => {
     }
   } catch {}
 
-  window.location.href = "/auth/tiktok";
+  openLinkDialog();
+  linkResult.innerHTML = `
+    <p>Official TikTok Login needs a server deployment. GitHub Pages hosts the static app only.</p>
+    <p>GitHub repository: <a class="profile-link" href="https://github.com/jm6465538-jpg/tiktok-hub" target="_blank" rel="noopener noreferrer">Open source code ↗</a></p>
+  `;
 });
 document.getElementById("uploadButton").addEventListener("click", () => openLinkDialog());
 document.getElementById("profileButton").addEventListener("click", () => openLinkDialog());
