@@ -163,11 +163,12 @@ main { margin-left: 240px; min-height: 100vh; }
 
 .video-card {
   display: grid;
-  grid-template-columns: 48px 1fr;
-  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
   padding: 18px 0;
   border-bottom: 1px solid #242424;
 }
+
+.video-content { min-width: 0; }
 
 .creator-avatar {
   width: 48px;
@@ -250,6 +251,27 @@ main { margin-left: 240px; min-height: 100vh; }
   background: #111;
 }
 
+.tiktok-player {
+  display: block;
+  width: min(100%, 400px);
+  height: min(710px, 125vw);
+  min-height: 480px;
+  border: 0;
+  border-radius: 10px;
+  background: #111;
+}
+
+.remove-button {
+  margin-left: auto;
+  border: 1px solid #444;
+  border-radius: 4px;
+  padding: 5px 10px;
+  background: transparent;
+  color: #aaa;
+}
+
+.remove-button:hover { border-color: var(--pink); color: var(--pink); }
+
 .profile-link {
   display: inline-block;
   margin-top: 12px;
@@ -308,7 +330,7 @@ dialog p { color: var(--muted); }
   .actions { right: 10px; }
   .icon-button span { display: none; }
   .feed { margin-top: 8px; }
-  .video-card { grid-template-columns: 40px 1fr; }
+  .tiktok-player { height: min(710px, 155vw); min-height: 420px; }
   .creator-avatar { width: 40px; height: 40px; }
   .embed-wrap iframe { height: 520px; }
 }

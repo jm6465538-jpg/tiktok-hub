@@ -27,7 +27,7 @@
           <span aria-hidden="true">♙</span> Friends
         </button>
       </nav>
-      <p class="side-note">Add friends and build your own feed.</p>
+      <p class="side-note">Add TikTok video links to watch them here.</p>
       <button class="login-button" id="loginButton">Log in with TikTok</button>
       <small>View TikTok content through official links and embeds.</small>
     </aside>
@@ -40,6 +40,7 @@
           <button type="submit" aria-label="Search">⌕</button>
         </form>
         <div class="actions">
+          <button class="icon-button" id="addVideoButton" type="button">＋ <span>Add video</span></button>
           <button class="icon-button" id="uploadButton" title="Open TikTok Studio">＋ <span>Upload</span></button>
           <button class="avatar" id="profileButton" title="Profile" aria-label="Profile">T</button>
         </div>
@@ -50,11 +51,11 @@
 
     <dialog id="linkDialog">
       <button class="dialog-close" id="closeDialog" aria-label="Close">×</button>
-      <h2>Open a TikTok link</h2>
-      <p>Paste a TikTok video or profile URL.</p>
+      <h2>Add a TikTok video</h2>
+      <p>Paste a full TikTok video link to play it in this feed.</p>
       <form id="linkForm">
         <input id="linkInput" type="url" placeholder="https://www.tiktok.com/@username/video/123" required />
-        <button type="submit">Open</button>
+        <button type="submit">Add video</button>
       </form>
       <div id="linkResult"></div>
     </dialog>

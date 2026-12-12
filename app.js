@@ -14,87 +14,17 @@ if (new URLSearchParams(window.location.search).get("setup") === "tiktok") {
   `;
 }
 
-const posts = [
-  {
-    creator: "@adventure.daily",
-    name: "Maya",
-    caption: "The view was worth the early start 🌅 #travel #nature",
-    image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 1600'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%238ec5ff'/%3E%3Cstop offset='.55' stop-color='%23f8b6a3'/%3E%3Cstop offset='1' stop-color='%23374d31'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='900' height='1600' fill='url(%23g)'/%3E%3Ccircle cx='650' cy='380' r='110' fill='%23fff4b8'/%3E%3Cpath d='M0 1050L260 650l180 240 220-360 240 520v550H0z' fill='%23334a36'/%3E%3Cpath d='M0 1180L260 820l170 200 250-300 220 460v420H0z' fill='%23233a29'/%3E%3C/svg%3E",
-    url: "https://www.tiktok.com/@tiktok"
-  },
-  {
-    creator: "@makeitbright",
-    name: "Jordan",
-    caption: "One tiny room, one big transformation ✨ #design #diy",
-    image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 1600'%3E%3Crect width='900' height='1600' fill='%23ddd1bd'/%3E%3Crect x='70' y='160' width='760' height='880' rx='12' fill='%23f7f3ea'/%3E%3Crect x='115' y='220' width='300' height='380' fill='%23a7cad5'/%3E%3Crect x='450' y='220' width='320' height='380' fill='%23e7b98e'/%3E%3Crect x='115' y='650' width='655' height='330' rx='10' fill='%23bd8c66'/%3E%3Ccircle cx='450' cy='1060' r='170' fill='%23eee2c9'/%3E%3Cpath d='M110 1240h680v360H110z' fill='%23b28a68'/%3E%3C/svg%3E",
-    url: "https://www.tiktok.com/@tiktok"
-  },
-  {
-    creator: "@tasteclub",
-    name: "Alex",
-    caption: "Trying the trend and it actually worked! #food #easyrecipe",
-    image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 1600'%3E%3Crect width='900' height='1600' fill='%232c1612'/%3E%3Ccircle cx='450' cy='700' r='330' fill='%23f2ead7'/%3E%3Ccircle cx='450' cy='700' r='270' fill='%23efb66d'/%3E%3Ccircle cx='450' cy='700' r='205' fill='%23d94e38'/%3E%3Ccircle cx='450' cy='700' r='80' fill='%23f5d36f'/%3E%3Cpath d='M150 1190h600v410H150z' fill='%23544b43'/%3E%3C/svg%3E",
-    url: "https://www.tiktok.com/@tiktok"
-  }
-];
-
-function renderPosts(items) {
-  if (!items.length) {
-    feed.innerHTML = '<div class="empty"><h2>No posts found</h2><p>Try another search.</p></div>';
-    return;
-  }
-
-  feed.innerHTML = items.map((post, index) => `
-    <article class="video-card">
-      <div class="creator-avatar" role="img" aria-label="${post.name}"></div>
-      <div>
-        <div class="creator-row">
-          <strong>${post.creator}</strong>
-          <span>· ${post.name}</span>
-          <button class="follow-button" type="button" data-follow="${index}">Follow</button>
-        </div>
-        <p class="caption">${post.caption}</p>
-        <div class="video" data-url="${post.url}" tabindex="0" role="button" aria-label="Open TikTok video">
-          <img src="${post.image}" alt="" />
-          <div class="video-overlay"><button class="play" type="button" aria-label="Play">▶</button></div>
-        </div>
-      </div>
-    </article>
-  `).join("");
-}
-
-renderPosts(posts);
-
-feed.addEventListener("click", (event) => {
-  const follow = event.target.closest("[data-follow]");
-  if (follow) {
-    const following = follow.textContent === "Following";
-    follow.textContent = following ? "Follow" : "Following";
-    follow.style.color = following ? "var(--pink)" : "#fff";
-    follow.style.borderColor = following ? "var(--pink)" : "#777";
-    return;
-  }
-
-  const video = event.target.closest(".video");
-  if (video) openLinkDialog(video.dataset.url);
-});
-
-feed.addEventListener("keydown", (event) => {
-  if ((event.key === "Enter" || event.key === " ") && event.target.matches(".video")) {
-    event.preventDefault();
-    openLinkDialog(event.target.dataset.url);
-  }
-});
+const storageKey = "tiktok-hub-videos-v2";
+let storageNotice = "";
+let videos = loadVideos();
+renderVideos();
 
 searchForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  const term = searchInput.value.trim().toLowerCase();
-  if (!term) {
-    renderPosts(posts);
-    return;
-  }
+  const term = searchInput.value.trim();
+  if (!term) return;
   window.open(
-    `https://www.tiktok.com/search?q=${encodeURIComponent(searchInput.value.trim())}`,
+    `https://www.tiktok.com/search?q=${encodeURIComponent(term)}`,
     "_blank",
     "noopener,noreferrer"
   );
@@ -104,7 +34,9 @@ document.querySelectorAll(".nav-item").forEach((item) => {
   item.addEventListener("click", () => {
     document.querySelector(".nav-item.active")?.classList.remove("active");
     item.classList.add("active");
-    if (item.dataset.view === "explore") openLinkDialog();
+    if (item.dataset.view === "explore") {
+      window.open("https://www.tiktok.com/explore", "_blank", "noopener,noreferrer");
+    }
   });
 });
 
@@ -117,44 +49,123 @@ document.getElementById("uploadButton").addEventListener("click", () => {
 document.getElementById("profileButton").addEventListener("click", () => {
   window.open("https://www.tiktok.com/profile", "_blank", "noopener,noreferrer");
 });
+document.getElementById("addVideoButton").addEventListener("click", () => openLinkDialog());
 document.getElementById("closeDialog").addEventListener("click", () => dialog.close());
 
 linkForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const url = linkInput.value.trim();
-  if (!isTikTokUrl(url)) {
-    linkResult.innerHTML = '<p style="color:#fe2c55">Please enter a valid www.tiktok.com URL.</p>';
+  const videoId = getTikTokVideoId(url);
+  if (!videoId) {
+    linkResult.textContent = "Please use a full TikTok video link containing /video/ and its video ID. Short links are not supported.";
     return;
   }
 
-  const videoMatch = url.match(/\/video\/(\d+)/);
-  if (videoMatch) {
-    const videoId = videoMatch[1];
-    linkResult.innerHTML = `
-      <div class="embed-wrap">
-        <iframe src="https://www.tiktok.com/player/v1/${videoId}?controls=1&progressBar=1" allow="fullscreen" title="TikTok video"></iframe>
-      </div>
-    `;
-  } else {
-    linkResult.innerHTML = `<a class="profile-link" href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer">Open this TikTok page ↗</a>`;
+  if (!videos.some((video) => video.id === videoId)) {
+    videos.unshift({ id: videoId, url });
+    saveVideos();
+    renderVideos();
   }
+  dialog.close();
+  linkInput.value = "";
 });
 
 function openLinkDialog(value = "") {
-  linkResult.innerHTML = "";
+  linkResult.textContent = "";
   linkInput.value = value;
   dialog.showModal();
 }
 
-function isTikTokUrl(value) {
+function getTikTokVideoId(value) {
   try {
     const url = new URL(value);
-    return ["www.tiktok.com", "tiktok.com", "vm.tiktok.com"].includes(url.hostname);
+    if (!["www.tiktok.com", "tiktok.com", "m.tiktok.com"].includes(url.hostname)) return null;
+    return url.pathname.match(/\/video\/(\d+)/)?.[1] || null;
   } catch {
-    return false;
+    return null;
   }
 }
 
-function escapeAttribute(value) {
-  return value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
+function loadVideos() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+    return Array.isArray(saved)
+      ? saved.filter((video) =>
+        video && typeof video.id === "string" && /^\d+$/.test(video.id) &&
+        typeof video.url === "string" && getTikTokVideoId(video.url) === video.id
+      )
+      : [];
+  } catch {
+    storageNotice = "Saved videos could not be loaded from this browser.";
+    return [];
+  }
+}
+
+function saveVideos() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(videos));
+    storageNotice = "";
+  } catch {
+    storageNotice = "Videos are available for this session, but your browser could not save them for next time.";
+  }
+}
+
+function renderVideos() {
+  feed.replaceChildren();
+  if (storageNotice) {
+    const notice = document.createElement("p");
+    notice.className = "storage-notice";
+    notice.textContent = storageNotice;
+    feed.append(notice);
+  }
+  if (videos.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.innerHTML = "<h2>Your video feed is ready</h2><p>Select <strong>Add video</strong> and paste a full TikTok video URL. Videos play here using TikTok's official player.</p>";
+    feed.append(empty);
+    return;
+  }
+
+  for (const video of videos) {
+    const article = document.createElement("article");
+    article.className = "video-card";
+
+    const content = document.createElement("div");
+    content.className = "video-content";
+
+    const heading = document.createElement("div");
+    heading.className = "creator-row";
+    const title = document.createElement("strong");
+    title.textContent = "TikTok video";
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "remove-button";
+    remove.textContent = "Remove";
+    remove.setAttribute("aria-label", "Remove this video from your feed");
+    remove.addEventListener("click", () => {
+      videos = videos.filter((savedVideo) => savedVideo.id !== video.id);
+      saveVideos();
+      renderVideos();
+    });
+    heading.append(title, remove);
+
+    const player = document.createElement("iframe");
+    player.className = "tiktok-player";
+    player.src = `https://www.tiktok.com/player/v1/${video.id}?controls=1&progress_bar=1&play_button=1&volume_control=1`;
+    player.title = "TikTok video player";
+    player.loading = "lazy";
+    player.allow = "fullscreen; picture-in-picture; encrypted-media";
+    player.referrerPolicy = "strict-origin-when-cross-origin";
+
+    const directLink = document.createElement("a");
+    directLink.className = "profile-link";
+    directLink.href = video.url;
+    directLink.target = "_blank";
+    directLink.rel = "noopener noreferrer";
+    directLink.textContent = "Open on TikTok ↗";
+
+    content.append(heading, player, directLink);
+    article.append(content);
+    feed.append(article);
+  }
 }
